@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/clipboard": "^9.0.3",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3"
+  },
+  "description": "華色うつりにけりな（pタグ／Markdown変換）Androidアプリ",
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "name": "hana-utsurini",
+  "private": true,
+  "scripts": {
+    "open:android": "cap open android",
+    "sync": "cap sync android"
+  },
+  "version": "1.0.0"
+}

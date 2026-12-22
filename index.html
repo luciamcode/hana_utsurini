@@ -59,6 +59,10 @@
       margin-top: 0.5rem;
     }
   </style>
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Capacitor(Android)環境でのみ有効なネイティブ用シム。通常ブラウザでは何もしない -->
+  <script src="native-shim.js"></script>
 </head>
 <body>
   <h2>華色うつりにけりな</h2>
@@ -180,5 +184,30 @@
       });
     }
   </script>
+
+<script>
+/* 連携先から ?text= で送られた文章を受け取る（Web版用。Android版はnative-shim.jsが受ける） */
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var text = params.get('text');
+    if (text === null) return;
+    if (text) {
+      var el = document.getElementById('input');
+      if (el) {
+        el.value = text;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        
+      }
+    }
+    /* 再読み込みで古い文章に上書きされないよう、URLからパラメータを消す */
+    params.delete('text');
+    var query = params.toString();
+    history.replaceState(null, '', window.location.pathname +
+      (query ? '?' + query : '') + window.location.hash);
+  } catch (e) { /* パラメータが読めない環境では何もしない */ }
+})();
+
+</script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">華色うつりにけりな</string>
+    <string name="title_activity_main">華色うつりにけりな</string>
+    <string name="package_name">jp.lucia.utsurini</string>
+    <string name="custom_url_scheme">lucia-utsurini</string>
+</resources>
